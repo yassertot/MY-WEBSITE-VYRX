@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VYRX — مساحة جادة للتحفيز والدراسة</title>
+  <meta name="description" content="VYRX — منصة كلاسيكية أنيقة للتركيز والإنجاز: تحديات أسبوعية، كويزات قصيرة، موارد منتقاة، ورسائل تحفيزية طويلة.">
+  <meta name="theme-color" content="#111111" />
+  <style>
+    /* =========================================================
+       نمط كلاسيكي جداً: أسود/أبيض/رمادي + لمسة ذهبية رصينة
+       لا أزرق إطلاقاً. حركة هادئة ومحترفة.
+       ========================================================= */
+    :root{
+      --bg:#0f0f10;            /* خلفية داكنة كلاسيكية */
+      --panel:#151516;         /* لوحات */
+      --panel-2:#1c1c1d;
+      --text:#f5f5f5;          /* نص رئيسي */
+      --muted:#cfcfcf;         /* نص ثانوي */
+      --line: rgba(255,255,255,.08);
+      --gold:#d4af37;          /* لمسة ذهبية */
+      --crimson:#7a1f1f;       /* قرمزي كلاسيكي */
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --shadow-soft: 0 6px 18px rgba(0,0,0,.25);
+      --focus: 0 0 0 3px rgba(212,175,55,.15);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Kufi Arabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* رأس ثابت بنمط زجاجي خفيف */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: rgba(21,21,22,.7);
+      border-bottom:1px solid var(--line);
+    }
+    .container{max-width:1200px; margin-inline:auto; padding:16px}
+    .row{display:flex; align-items:center; gap:14px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.3px}
+    .logo{
+      width:40px;height:40px; border-radius:12px; display:grid; place-items:center;
+      background:linear-gradient(135deg, #1e1e1f, #2a2a2b);
+      border:1px solid var(--line); box-shadow:var(--shadow-soft); color:var(--gold); font-weight:900
+    }
+    nav{margin-inline-start:auto; display:flex; gap:8px; flex-wrap:wrap}
+    .tab{
+      all:unset; cursor:pointer; padding:10px 14px; border-radius:var(--radius-md);
+      border:1px solid transparent;
+    }
+    .tab:hover{background:rgba(255,255,255,.04)}
+    .tab.active{border-color:var(--line); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03))}
+    .btn{
+      all:unset; cursor:pointer; padding:10px 14px; border-radius:var(--radius-md); font-weight:700;
+      border:1px solid var(--line);
+    }
+    .btn.primary{
+      background:linear-gradient(135deg,#1f1f20,#2b2b2c);
+      box-shadow:var(--shadow-soft);
+    }
+    .btn:focus-visible{outline:none; box-shadow:var(--focus)}
+
+    /* الصفحات */
+    main{position:relative}
+    section[data-page]{display:none; opacity:0; transform:translateY(12px); transition:opacity .45s ease, transform .45s ease;}
+    section[data-page].active{display:block; opacity:1; transform:none}
+
+    /* بطاقات */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+      border:1px solid var(--line); border-radius:var(--radius-xl); padding:18px; box-shadow:var(--shadow)
+    }
+    .grid{display:grid; gap:16px}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media (max-width:1000px){.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}.grid.cols-2{grid-template-columns:1fr}}
+
+    .section-title{font-size:24px; margin:0 0 10px; font-weight:900}
+    .muted{color:var(--muted)}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+
+    /* عناصر تظهر بهدوء */
+    .reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease; will-change:opacity, transform}
+    .reveal.show{opacity:1; transform:none}
+
+    /* نموذج */
+    input,select,textarea{
+      padding:12px; border-radius:var(--radius-md); border:1px solid var(--line);
+      background:rgba(255,255,255,.05); color:var(--text)
+    }
+    input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none; box-shadow:var(--focus)}
+
+    /* كويز */
+    .quiz-area .q-card{padding:16px; border-radius:var(--radius-lg); border:1px dashed var(--line); margin-bottom:12px}
+    .quiz-area .answers{display:grid; gap:8px; margin-top:10px}
+    .quiz-area label{display:flex; gap:8px; align-items:flex-start; cursor:pointer}
+    .quiz-area input[type=radio]{accent-color: var(--gold)}
+
+    /* روابط موارد */
+    .link-card{
+      display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.04); border:1px solid var(--line)
+    }
+    .link-card:hover{background:rgba(255,255,255,.07)}
+
+    /* فوتر وأعلام */
+    footer{margin-top:40px; padding:22px 16px; border-top:1px solid var(--line); background:rgba(18,18,18,.6)}
+    .flags{display:flex; align-items:center; gap:10px}
+    .flag{width:30px; height:20px; border-radius:2px; overflow:hidden; box-shadow:0 0 0 1px var(--line) inset}
+
+    /* لوحة تشخيص */
+    details#diagnostics{margin-top:10px}
+    #testList{list-style:none; padding:0; margin:0}
+    #testList li{padding:6px 10px; border:1px solid var(--line); border-radius:10px; margin-bottom:6px; background:rgba(255,255,255,.03)}
+
+    /* تقليل الحركة */
+    @media (prefers-reduced-motion: reduce){
+      section[data-page]{transition:none}
+      .reveal{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- هيدر -->
+  <header>
+    <div class="container row">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">V</div>
+        <div>
+          <div style="font-size:13px; opacity:.75">مساحة</div>
+          <div style="font-size:18px">VYRX</div>
+        </div>
+      </div>
+      <nav>
+        <button class="tab active" data-route="home">الرئيسية</button>
+        <button class="tab" data-route="challenge">التحدي</button>
+        <button class="tab" data-route="quizzes">الكويزات</button>
+        <button class="tab" data-route="resources">الموارد</button>
+        <button class="tab" data-route="contest">المسابقة</button>
+        <button class="tab" data-route="story">قصتي</button>
+        <button class="tab" data-route="contact">تواصل</button>
+        <button class="btn primary" data-route="challenge">ابدأ الآن</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الرئيسية -->
+    <section class="hero card" data-page="home">
+      <h1 class="section-title">مرحباً بك في <span style="color:var(--gold)">VYRX</span></h1>
+      <p class="muted">مساحة جادة وهادئة لتنظيم يومك وبناء عادة الإنجاز بخطوات بسيطة، ورسائل تحفيزية طويلة، وكويزات قصيرة تُحافظ على التركيز. لا تشتيت، لا ضجيج — فقط قيمة.</p>
+
+      <div class="grid cols-3" style="margin-top:14px">
+        <div class="card reveal">
+          <div class="section-title">خطة أسبوعك</div>
+          <p class="muted">حدّد 3 أهداف واضحة قابلة للقياس. نفّذ حدًا أدنى يوميًا 25 دقيقة. راجع كل مساء 5 دقائق لتثبيت التعلّم وضبط المسار.</p>
+          <div class="cta"><button class="btn primary" data-route="challenge">ابدأ التحدي</button></div>
+        </div>
+        <div class="card reveal">
+          <div class="section-title">رسالة اليوم</div>
+          <p id="dailyMessage" class="muted"></p>
+          <div class="cta"><button id="nextMsg" class="btn">رسالة تالية</button></div>
+        </div>
+        <div class="card reveal">
+          <div class="section-title">كويز سريع</div>
+          <p class="muted">ثلاثة أسئلة لطيفة تحرّك ذهنك وتقيّم فهمك بسرعة.</p>
+          <div class="cta"><button class="btn" data-route="quizzes">اذهب للكويزات</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التحدي -->
+    <section class="card" data-page="challenge">
+      <div class="section-title">لوحة التحدي — تسجيل الدخول</div>
+      <p class="muted">(محلي — بدون خادم) أدخل بريدك وكلمة مرور لتفعيل وضع التحدي وحفظ التقدم على جهازك.</p>
+      <div class="grid cols-2">
+        <div class="card" style="background:rgba(255,255,255,.03)">
+          <form class="grid" id="loginForm" style="gap:10px">
+            <input type="email" id="email" placeholder="الإيميل" required>
+            <input type="password" id="password" placeholder="كلمة المرور" required>
+            <button type="submit" class="btn primary">تسجيل الدخول</button>
+          </form>
+          <div id="loginStatus" class="muted" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <div class="section-title">نصيحة مركّزة</div>
+          <p class="muted">ضع هدفًا أسبوعيًا واقعيًا (ساعات مذاكرة/عدد صفحات/محتوى منشور). دوّن تقدّمك يوميًا مع مراجعة مختصرة. الاستمرارية الهادئة تصنع الفرق.</p>
+          <a class="link-card" data-route="quizzes" href="#"><span>انتقل إلى الكويزات</span><span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- الكويزات -->
+    <section class="card" data-page="quizzes">
+      <div class="row" style="justify-content:space-between; align-items:flex-end">
+        <div class="section-title">الكويزات</div>
+        <div class="muted">اختر المجال ثم أجب عن 3 أسئلة</div>
+      </div>
+      <div class="grid cols-2" style="margin-top:6px">
+        <div class="card" style="background:rgba(255,255,255,.03)">
+          <label for="subject">المجال</label>
+          <select id="subject">
+            <option value="arabic">العربية</option>
+            <option value="physics">الفيزياء</option>
+            <option value="science">العلوم</option>
+            <option value="islamic">التربية الإسلامية</option>
+          </select>
+          <div class="cta">
+            <button class="btn primary" id="startQuiz">ابدأ الكويز</button>
+            <button class="btn" id="resetQuiz">إعادة</button>
+          </div>
+        </div>
+        <div class="card quiz-area" id="quizArea">
+          <div class="muted">ستظهر الأسئلة هنا بعد الضغط على «ابدأ الكويز».</div>
+        </div>
+      </div>
+      <div id="quizResult" class="card" style="margin-top:10px; display:none"></div>
+    </section>
+
+    <!-- الموارد -->
+    <section class="card" data-page="resources">
+      <div class="section-title">الموارد والدروس</div>
+      <p class="muted">روابط مختارة تُفتح في تبويب جديد.</p>
+      <div class="grid cols-3" style="margin-top:10px">
+        <a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span>أساسيات الويب — MDN</span><span>↗</span></a>
+        <a class="link-card" href="https://www.khanacademy.org/" target="_blank" rel="noopener"><span>علوم وفيزياء — Khan Academy</span><span>↗</span></a>
+        <a class="link-card" href="https://alison.com/" target="_blank" rel="noopener"><span>كورسات مجانية — Alison</span><span>↗</span></a>
+        <a class="link-card" href="https://undraw.co/illustrations" target="_blank" rel="noopener"><span>صور توضيحية — unDraw</span><span>↗</span></a>
+        <a class="link-card" href="https://compressor.io/" target="_blank" rel="noopener"><span>ضغط الصور — Compressor</span><span>↗</span></a>
+        <a class="link-card" href="https://readwise.io/" target="_blank" rel="noopener"><span>إدارة الملاحظات — Readwise</span><span>↗</span></a>
+      </div>
+    </section>
+
+    <!-- المسابقة -->
+    <section class="card" data-page="contest">
+      <div class="section-title">المسابقة — قريبًا</div>
+      <p class="muted">يجري إعداد مسابقة بنظام نقاط وجوائز رمزية. تابع لمعرفة موعد الإطلاق.</p>
+      <div class="muted" style="margin-top:10px">⏳ التحضير جارٍ.</div>
+    </section>
+
+    <!-- قصتي -->
+    <section class="card" data-page="story">
+      <div class="section-title">قصتي</div>
+      <p>أنا ياسر لبكيري. أنشأت <strong>VYRX</strong> كمساحة كلاسيكية هادئة تركّز على الجوهر: خطوات عملية، التزام يومي، ومتابعة ذكية للتقدّم. الفكرة ليست ضجيجًا بصريًا، بل وضوح وهدوء يضمنان أنك تتحرك للأمام بثبات.</p>
+      <div class="grid cols-3" style="margin-top:10px">
+        <div class="card reveal"><div class="section-title" style="font-size:18px">مبدأ</div><div class="muted">الإنجاز نتيجة تراكم عادات صغيرة محترمة كل يوم.</div></div>
+        <div class="card reveal"><div class="section-title" style="font-size:18px">أداة</div><div class="muted">خطة أسبوعية + مراجعة ليلية مختصرة = فرق واضح خلال شهر.</div></div>
+        <div class="card reveal"><div class="section-title" style="font-size:18px">وعد</div><div class="muted">لا وعود سحرية؛ فقط عمل هادئ وصادق.</div></div>
+      </div>
+    </section>
+
+    <!-- تواصل -->
+    <section class="card" data-page="contact">
+      <div class="section-title">تواصل وروابط</div>
+      <div class="grid cols-3">
+        <a class="link-card" href="https://instagram.com/Yasser._.vibes" target="_blank" rel="noopener"><span>إنستغرام @Yasser._.vibes</span><span>↗</span></a>
+        <a class="link-card" href="mailto:lekiriyasser@gmail.com" target="_blank" rel="noopener"><span>إيميل: lekiriyasser@gmail.com</span><span>↗</span></a>
+        <a class="link-card" href="tel:0784128454" target="_blank" rel="noopener"><span>هاتف: 0784128454</span><span>↗</span></a>
+      </div>
+      <details id="diagnostics">
+        <summary>تشخيص النظام (اختبارات تلقائية)</summary>
+        <ul id="testList" class="muted"></ul>
+      </details>
+    </section>
+  </main>
+
+  <!-- فوتر مع علم الجزائر الصحيح + علم فلسطين -->
+  <footer>
+    <div class="container row" style="justify-content:space-between; align-items:center; gap:12px">
+      <div class="row" style="gap:12px">
+        <div class="flags">
+          <!-- علم الجزائر -->
+          <div class="flag" aria-label="علم الجزائر">
+            <svg viewBox="0 0 3 2" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1.5" height="2" fill="#006233"/>
+              <rect x="1.5" width="1.5" height="2" fill="#ffffff"/>
+              <!-- هلال ونجم -->
+              <path d="M1.6 1a.6.6 0 1 1 0 0.0001M1.95 1a.42.42 0 1 0 0-0.0001" fill="#ef2b2d"/>
+              <path d="M1.95 1a.42.42 0 1 1 0-0.0001" fill="#006233"/>
+              <path d="M2.12 1l-.18-.12.07-.2-.18.12-.18-.12.07.2-.18.12.22.001-.07.2.18-.13.18.13-.07-.2z" fill="#ef2b2d"/>
+            </svg>
+          </div>
+          <!-- علم فلسطين -->
+          <div class="flag" aria-label="علم فلسطين">
+            <svg viewBox="0 0 3 2" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect width="3" height="2" fill="#fff"/>
+              <rect width="3" height=".666" y="0" fill="#000"/>
+              <rect width="3" height=".666" y="1.333" fill="#007a3d"/>
+              <polygon points="0,0 1,1 0,2" fill="#ce1126"/>
+            </svg>
+          </div>
+        </div>
+        <div class="muted">© 2025 ياسر لبكيري — VYRX • كل الروابط تُفتح في تبويب جديد</div>
+      </div>
+      <div class="muted">نمط كلاسيكي: أسود/أبيض/رمادي + ذهب</div>
+    </div>
+  </footer>
+
+  <script>
+  // ============================================================
+  // كل السكربت داخل DOMContentLoaded لضمان توفر العناصر أولاً
+  // + تهيئة مؤجلة لـ IntersectionObserver لمنع ReferenceError
+  // ============================================================
+  document.addEventListener('DOMContentLoaded', ()=>{
+
+    /* ========== تهيئة مراقب الظهور (Lazy, Safe) ========== */
+    let _observer = null;
+    function getObserver(){
+      if(_observer) return _observer;
+      if(!('IntersectionObserver' in window)) return null;
+      const ob = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('show');
+            ob.unobserve(entry.target);
+          }
+        });
+      },{root:null,rootMargin:'0px',threshold:.15});
+      _observer = ob;
+      return _observer;
+    }
+    function revealAll(){
+      const ob = getObserver();
+      const nodes = document.querySelectorAll('.reveal');
+      if(ob){
+        nodes.forEach(el=>ob.observe(el));
+      }else{
+        // دعم قديم: أظهر مباشرة بدون مرقب
+        nodes.forEach(el=>el.classList.add('show'));
+      }
+    }
+
+    /* ========== نظام الصفحات (Router) ========== */
+    const pages = document.querySelectorAll('section[data-page]');
+    const tabs = document.querySelectorAll('.tab, .link-card, .btn.primary, [data-route]');
+
+    function setRoute(route){
+      const r = route || new URLSearchParams(location.search).get('page') || 'home';
+      pages.forEach(s=>{
+        s.classList.remove('active');
+        if(s.getAttribute('data-page')===r){ s.classList.add('active'); }
+      });
+      document.querySelectorAll('.tab')
+        .forEach(t=>t.classList.toggle('active', t.getAttribute('data-route')===r));
+      const url = new URL(location);
+      url.searchParams.set('page', r);
+      history.replaceState({}, '', url);
+      // أعِد تشغيل المراقب بهدوء
+      revealAll();
+    }
+
+    tabs.forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        const r = el.getAttribute('data-route');
+        if(r){ e.preventDefault(); setRoute(r); }
+      });
+    });
+    setRoute();
+
+    /* ========== رسائل تحفيزية طويلة (~45 كلمة) ========== */
+    const messages = [
+      'ابدأ نهارك بقرار واضح: إنجاز مهمة واحدة كاملة دون مقاطعة. اغلق الإشعارات، حضّر أدواتك، واضبط مؤقتًا لثلاثين دقيقة. بعد الانتهاء دوّن ما تعلّمته وما ستعدّله. استمر يومًا بعد يوم، ستلاحظ كيف يزيد وضوحك وثقتك وهدوءك الداخلي.',
+      'كل تقدم يبدأ بخطوة صغيرة ولكن ثابتة. اختر هدفًا أسبوعيًا محددًا وقسّم طريقه إلى مهام يومية قصيرة. عند التشتت اكتب الفكرة جانبًا وارجع لاحقًا. المسافة بينك وبين النسخة الأفضل منك تُختصر بالالتزام الهادئ.',
+      'لا تنتظر شعور الحماس كي تنطلق؛ اصنعه بالبدء الفوري. افتح الكتاب على الصفحة المطلوبة، واقرأ فقرة ثم لخّص سطرًا. هذه الحركة البسيطة تفتح الباب للتركيز العميق، وتحوّل الإرادة المترددة إلى عزم عملي حقيقي.',
+      'الإنجاز ليس حدثًا مفاجئًا، بل عادة متينة. خصّص خمسًا وعشرين دقيقة يوميًا مهما كانت ظروفك. كافئ نفسك بصدق عند التقدم، وتعلم من التراجع بلا جلد. كرر ذلك لأربعة أسابيع وسترى تراكمًا مدهشًا.',
+      'قارن نفسك بنسختك السابقة فقط. اسأل: ماذا تعلّمت هذا الأسبوع؟ أين أخطأت؟ ما التعديل الصغير الذي سيجعل الغد أفضل؟ التواضع للتعلّم مع الجرأة على المحاولة يصنعان شخصية ثابتة وهادئة تتقدم بثقة.'
+    ];
+    const msgEl = document.getElementById('dailyMessage');
+    const nextMsgBtn = document.getElementById('nextMsg');
+    let msgIndex = Math.floor(Math.random()*messages.length);
+    function renderMsg(){ if(msgEl) msgEl.textContent = messages[msgIndex]; }
+    function nextMsg(){ msgIndex = (msgIndex+1)%messages.length; renderMsg(); }
+    renderMsg(); nextMsgBtn?.addEventListener('click', nextMsg);
+
+    /* ========== تسجيل الدخول المحلي ========== */
+    const loginForm = document.getElementById('loginForm');
+    const loginStatus = document.getElementById('loginStatus');
+    loginForm?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      if(email && password){
+        localStorage.setItem('vyrx_user', email);
+        loginStatus.textContent = 'تم تسجيل الدخول بنجاح. مرحبًا بك!';
+        loginStatus.style.color = '#9ef7d1';
+      }else{
+        loginStatus.textContent = 'تحقق من البيانات.';
+        loginStatus.style.color = '#fecaca';
+      }
+    });
+
+    /* ========== بنك أسئلة الكويز ========== */
+    const bank = {
+      arabic: [
+        { q:'اختر الجملة الخالية من الخطأ الإملائي:', type:'mc', opts:['هٰذا وقتُ الجدّ','هذا وقتُ الجدّ','هاذا وقتُ الجدّ'], ans:1 },
+        { q:'نوع الأسلوب في: "لا تُهملْ واجباتك":', type:'mc', opts:['نداء','نهي','تعجب'], ans:1 },
+        { q:'صح أم خطأ: المبتدأ غالبًا معرفة والخبر نكرة.', type:'tf', ans:true }
+      ],
+      physics: [
+        { q:'وحدة القوة في النظام الدولي:', type:'mc', opts:['جول','نيوتن','واط'], ans:1 },
+        { q:'العلاقة الصحيحة للطاقة الحركية:', type:'mc', opts:['½ m v²','m g h','F / A'], ans:0 },
+        { q:'صح أم خطأ: السرعة المتجهة تشمل المقدار والاتجاه.', type:'tf', ans:true }
+      ],
+      science: [
+        { q:'العضو المسؤول عن ترشيح الدم وإنتاج البول:', type:'mc', opts:['الكبد','القلب','الكليتان'], ans:2 },
+        { q:'أي مما يلي ليس كائنًا حيًا؟', type:'mc', opts:['الفيروس','النبتة','الصخرة'], ans:2 },
+        { q:'صح أم خطأ: الخلية هي وحدة البناء الأساسية للكائنات الحية.', type:'tf', ans:true }
+      ],
+      islamic: [
+        { q:'إكمال الآية: "إنَّ مَعَ العُسْرِ ____"', type:'mc', opts:['فرجًا','يُسْرًا','صبرًا'], ans:1 },
+        { q:'من أركان الإسلام:', type:'mc', opts:['الإحسان','الشهادة','الحياء'], ans:1 },
+        { q:'صح أم خطأ: الصدق من صفات المؤمنين وهو سبب للطمأنينة.', type:'tf', ans:true }
+      ]
+    };
+
+    const subjectSel = document.getElementById('subject');
+    const startQuizBtn = document.getElementById('startQuiz');
+    const resetQuizBtn = document.getElementById('resetQuiz');
+    const quizArea = document.getElementById('quizArea');
+    const quizResult = document.getElementById('quizResult');
+
+    function renderQuiz(){
+      const key = subjectSel.value; const questions = bank[key];
+      quizArea.innerHTML = '';
+      questions.forEach((item, idx)=>{
+        const wrap = document.createElement('div');
+        wrap.className = 'q-card reveal';
+        const title = document.createElement('div');
+        title.innerHTML = `<strong>سؤال ${idx+1}:</strong> ${item.q}`;
+        wrap.appendChild(title);
+        const box = document.createElement('div'); box.className='answers';
+        if(item.type==='mc'){
+          item.opts.forEach((opt,i)=>{
+            const label = document.createElement('label');
+            label.innerHTML = `<input type="radio" name="q${idx}" value="${i}"> ${opt}`;
+            box.appendChild(label);
+          });
+        }else{
+          ['صح','خطأ'].forEach((opt,i)=>{
+            const label = document.createElement('label');
+            label.innerHTML = `<input type="radio" name="q${idx}" value="${i===0}"> ${opt}`;
+            box.appendChild(label);
+          });
+        }
+        wrap.appendChild(box); quizArea.appendChild(wrap);
+      });
+      const submitBtn = document.createElement('button');
+      submitBtn.className='btn primary'; submitBtn.textContent='إرسال الإجابات';
+      submitBtn.addEventListener('click', ()=> gradeQuiz(key));
+      quizArea.appendChild(submitBtn);
+      quizResult.style.display = 'none';
+      revealAll();
+    }
+
+    function gradeQuiz(key){
+      const questions = bank[key]; let score=0; let total=questions.length; let details=[];
+      questions.forEach((item, idx)=>{
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        if(!selected){ details.push(`سؤال ${idx+1}: لم يجب.`); return; }
+        const val = selected.value; const ok = item.type==='mc' ? (Number(val)===item.ans) : (String(val)===String(item.ans));
+        if(ok){ score++; details.push(`سؤال ${idx+1}: صحيح`);} else { details.push(`سؤال ${idx+1}: خطأ`); }
+      });
+      quizResult.style.display='block';
+      quizResult.innerHTML = `<div class="section-title">النتيجة</div><div>علامتك: <strong>${score} / ${total}</strong></div><div class="muted" style="margin-top:6px">${details.join(' — ')}</div>`;
+      quizResult.scrollIntoView({behavior:'smooth'});
+    }
+
+    startQuizBtn?.addEventListener('click', renderQuiz);
+    resetQuizBtn?.addEventListener('click', ()=>{ quizArea.innerHTML = '<div class="muted">ستظهر الأسئلة هنا بعد الضغط على «ابدأ الكويز».</div>'; quizResult.style.display='none';});
+
+    /* ========== إظهار العناصر عند التحميل الأول ========== */
+    revealAll();
+
+    /* ========== اختبارات (Test Cases) موسعة ========== */
+    (function runTests(){
+      const list = document.getElementById('testList');
+      function addTest(name, pass, info=''){
+        const li = document.createElement('li');
+        li.textContent = `${pass ? '✅' : '❌'} ${name}${info? ' — ' + info: ''}`;
+        li.style.borderColor = pass ? 'rgba(212,175,55,.35)' : 'rgba(122,31,31,.55)';
+        list?.appendChild(li);
+      }
+
+      // 1) لا يوجد ReferenceError عند استعمال المراقب
+      try{
+        const ob = getObserver();
+        addTest('تهيئة IntersectionObserver آمنة', ob===null || typeof ob.observe==='function');
+      }catch(e){
+        addTest('تهيئة IntersectionObserver آمنة', false, e.message);
+      }
+
+      // 2) المسار Home فعّال
+      try{
+        setRoute('home');
+        const active = document.querySelector('section[data-page].active');
+        addTest('المسار: home يصبح فعّالاً', active?.getAttribute('data-page')==='home');
+      }catch(e){ addTest('المسار: home يصبح فعّالاً', false, e.message); }
+
+      // 3) الكويز يُولّد 3 أسئلة على الأقل
+      try{
+        setRoute('quizzes');
+        renderQuiz();
+        const qCount = document.querySelectorAll('#quizArea .q-card').length;
+        addTest('بدء الكويز يُنشئ 3 أسئلة على الأقل', qCount>=3, `وجد: ${qCount}`);
+      }catch(e){ addTest('بدء الكويز يُنشئ 3 أسئلة على الأقل', false, e.message); }
+
+      // 4) نتيجة الكويز تظهر بعد التصحيح
+      try{
+        gradeQuiz('arabic');
+        const shown = getComputedStyle(document.getElementById('quizResult')).display !== 'none';
+        addTest('نتيجة الكويز تظهر بعد التصحيح', shown);
+      }catch(e){ addTest('نتيجة الكويز تظهر بعد التصحيح', false, e.message); }
+
+      // 5) لا توجد عناصر تقنية ظاهرة في الصفحة الرئيسية
+      try{
+        setRoute('home');
+        const text = document.querySelector('section[data-page="home"]').innerText;
+        const hasTechWords = /(HTML|CSS|JS|JavaScript|Animation|Canvas)/i.test(text);
+        addTest('عدم إظهار معلومات تقنية للجمهور', !hasTechWords);
+      }catch(e){ addTest('عدم إظهار معلومات تقنية للجمهور', false, e.message); }
+
+      // 6) الرسائل التحفيزية بطول تقريبي ≥ 40 كلمة
+      try{
+        const wc = (messages[0].split(/\s+/).filter(Boolean).length);
+        addTest('رسائل تحفيزية طويلة (≥ 40 كلمة)', wc>=40, `الأولى: ${wc} كلمة`);
+      }catch(e){ addTest('رسائل تحفيزية طويلة', false, e.message); }
+
+      // 7) تحديث باراميتر page في العنوان
+      try{
+        const pageParam = new URL(location).searchParams.get('page');
+        addTest('تحديث باراميتر page في العنوان', pageParam==='quizzes' || pageParam==='home', `page=${pageParam}`);
+      }catch(e){ addTest('تحديث باراميتر page في العنوان', false, e.message); }
+    })();
+
+  }); // DOMContentLoaded
+  </script>
+</body>
+</html>
